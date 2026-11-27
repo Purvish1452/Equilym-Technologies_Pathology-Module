@@ -1,0 +1,78 @@
+<div class="page-container">
+  <h1 class="page-title"><span>🧪</span> Test Master</h1>
+
+  <!-- Messages -->
+  <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
+  <div class="alert alert-error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <!-- Add Test Form -->
+  <div class="card">
+    <div class="card-title">Add New Test</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="testName">Test Name *</label>
+        <input id="testName" type="text" [(ngModel)]="newTest.name" placeholder="e.g. Blood Glucose" />
+      </div>
+      <div class="form-group">
+        <label for="testCode">Test Code *</label>
+        <input id="testCode" type="text" [(ngModel)]="newTest.code" placeholder="e.g. BG001" />
+      </div>
+      <div class="form-group">
+        <label for="sampleType">Sample Type</label>
+        <input id="sampleType" type="text" [(ngModel)]="newTest.sampleType" placeholder="e.g. Blood, Urine" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="normalRange">Normal Range</label>
+        <input id="normalRange" type="text" [(ngModel)]="newTest.normalRange" placeholder="e.g. 70-110 mg/dL" />
+      </div>
+      <div class="form-group">
+        <label for="price">Price (₹)</label>
+        <input id="price" type="number" [(ngModel)]="newTest.price" placeholder="e.g. 250" min="0" />
+      </div>
+      <div class="form-group" style="justify-content: flex-end;">
+        <label>&nbsp;</label>
+        <button id="addTestBtn" class="btn btn-primary" (click)="addTest()">+ Add Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & List -->
+  <div class="card">
+    <div class="card-title">All Tests</div>
+    <div class="search-bar">
+      <input id="searchInput" type="text" [(ngModel)]="searchName" placeholder="Search by test name..." (keyup.enter)="searchTests()" />
+      <button id="searchBtn" class="btn btn-primary" (click)="searchTests()">Search</button>
+      <button id="clearBtn" class="btn btn-primary" style="background: #718096;" (click)="clearSearch()">Clear</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Test Name</th>
+            <th>Code</th>
+            <th>Sample Type</th>
+            <th>Normal Range</th>
+            <th>Price (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let test of tests; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ test.name }}</td>
+            <td><strong>{{ test.code }}</strong></td>
+            <td>{{ test.sampleType }}</td>
+            <td>{{ test.normalRange }}</td>
+            <td>₹{{ test.price | number:'1.2-2' }}</td>
+          </tr>
+          <tr *ngIf="tests.length === 0">
+            <td colspan="6" class="empty-state">No tests found. Add your first test above.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

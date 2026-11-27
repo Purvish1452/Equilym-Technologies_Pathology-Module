@@ -1,0 +1,73 @@
+<div class="page-container">
+  <h1 class="page-title"><span>📋</span> Test Orders</h1>
+
+  <!-- Messages -->
+  <div class="alert alert-success" *ngIf="successMsg">{{ successMsg }}</div>
+  <div class="alert alert-error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <!-- Create Order Form -->
+  <div class="card">
+    <div class="card-title">Create New Order</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="patientName">Patient Name *</label>
+        <input id="patientName" type="text" [(ngModel)]="newOrder.patientName" placeholder="Enter patient full name" />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input id="phone" type="tel" [(ngModel)]="newOrder.phone" placeholder="e.g. 9876543210" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="selectTest">Select Test *</label>
+        <select id="selectTest" [(ngModel)]="newOrder.test.id">
+          <option [value]="0" disabled>-- Choose a test --</option>
+          <option *ngFor="let t of tests" [value]="t.id">{{ t.name }} ({{ t.code }}) – ₹{{ t.price }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="orderDate">Order Date</label>
+        <input id="orderDate" type="date" [(ngModel)]="newOrder.orderDate" />
+      </div>
+      <div class="form-group" style="justify-content: flex-end;">
+        <label>&nbsp;</label>
+        <button id="createOrderBtn" class="btn btn-primary" (click)="createOrder()">+ Create Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Today's Orders -->
+  <div class="card">
+    <div class="card-title">Today's Orders</div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Order Number</th>
+            <th>Patient Name</th>
+            <th>Phone</th>
+            <th>Test</th>
+            <th>Price (₹)</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td><strong>{{ order.orderNumber }}</strong></td>
+            <td>{{ order.patientName }}</td>
+            <td>{{ order.phone }}</td>
+            <td>{{ order.test.name }}</td>
+            <td>₹{{ order.test.price | number:'1.2-2' }}</td>
+            <td>{{ order.orderDate }}</td>
+          </tr>
+          <tr *ngIf="orders.length === 0">
+            <td colspan="7" class="empty-state">No orders for today. Create the first order above.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
