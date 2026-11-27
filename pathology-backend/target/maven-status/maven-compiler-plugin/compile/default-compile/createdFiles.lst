@@ -1,0 +1,13 @@
+com\pathology\service\TestService.class
+com\pathology\controller\TestController.class
+com\pathology\entity\TestResult.class
+com\pathology\entity\TestOrder.class
+com\pathology\repository\TestOrderRepository.class
+com\pathology\service\TestResultService.class
+com\pathology\service\TestOrderService.class
+com\pathology\repository\TestRepository.class
+com\pathology\repository\TestResultRepository.class
+com\pathology\PathologyApplication.class
+com\pathology\controller\TestOrderController.class
+com\pathology\entity\Test.class
+com\pathology\controller\TestResultController.class
