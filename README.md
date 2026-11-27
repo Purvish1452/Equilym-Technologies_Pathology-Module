@@ -3,7 +3,29 @@
 A simple full-stack Pathology Management System built with:
 - **Backend**: Java 21 + Spring Boot 3 + Spring Data JPA
 - **Frontend**: Angular 17
-- **Database**: MySQL
+- **Database**: PostgreSQL
+
+---
+
+## 📸 Screenshots
+
+### 1. Test Master – Add, List & Search Tests
+![Test Master](screenshots/test-master.png)
+
+### 2. Test Orders – Create Patient Orders
+![Test Orders](screenshots/test-orders.png)
+
+### 3. Result Entry – Enter Test Results
+![Result Entry](screenshots/result-entry.png)
+
+### 4. All Results – View & Mark as Completed
+![All Results](screenshots/all-results.png)
+
+### 5. Completed Results
+![Completed Results](screenshots/all-results-completed.png)
+
+### 6. Database Tables (PostgreSQL)
+![Database Tables](screenshots/db-tables.png)
 
 ---
 
@@ -13,6 +35,7 @@ A simple full-stack Pathology Management System built with:
 Java site/
 ├── pathology-backend/      ← Spring Boot REST API
 ├── pathology-frontend/     ← Angular Frontend
+├── screenshots/            ← App Screenshots
 └── README.md
 ```
 
@@ -20,29 +43,27 @@ Java site/
 
 ## ⚙️ Prerequisites
 
-Make sure you have the following installed:
-
 | Tool | Version |
 |------|---------|
 | Java | 21+ |
 | Maven | 3.6+ |
 | Node.js | 18+ |
-| npm | 9+ |
 | Angular CLI | 17+ |
-| MySQL | 8+ |
+| PostgreSQL | 13+ |
 
 ---
 
-## 🗄️ Step 1: Setup MySQL Database
+## 🗄️ Step 1: Setup Database
 
-1. Open MySQL Workbench or MySQL command line.
-2. The database will be **created automatically** when you start the backend (using `createDatabaseIfNotExist=true`).
-3. Default database name: `pathology_db`
+```sql
+-- Run once in psql or pgAdmin
+CREATE DATABASE pathology_db;
+```
 
-> ⚠️ **Update credentials if needed**: Open `pathology-backend/src/main/resources/application.properties` and update:
+> Update credentials in `pathology-backend/src/main/resources/application.properties`:
 > ```properties
-> spring.datasource.username=root
-> spring.datasource.password=root
+> spring.datasource.username=postgres
+> spring.datasource.password=postgres
 > ```
 
 ---
@@ -50,14 +71,13 @@ Make sure you have the following installed:
 ## 🚀 Step 2: Run the Backend
 
 ```bash
-# Navigate to backend folder
 cd pathology-backend
-
-# Build and run using Maven
 mvn spring-boot:run
 ```
 
-The backend starts at: **http://localhost:8080**
+✅ Backend starts at: **http://localhost:8080**
+
+> All database tables (`tests`, `test_orders`, `test_results`) are created automatically.
 
 ### REST API Endpoints
 
@@ -79,34 +99,22 @@ The backend starts at: **http://localhost:8080**
 ## 🌐 Step 3: Run the Frontend
 
 ```bash
-# Navigate to frontend folder
 cd pathology-frontend
-
-# Install dependencies (first time only)
 npm install
-
-# Start the development server
-ng serve
-# OR
-npm start
+npx ng serve --open
 ```
 
-The frontend opens at: **http://localhost:4200**
-
-> If `ng` command is not found, install Angular CLI globally:
-> ```bash
-> npm install -g @angular/cli@17
-> ```
+✅ Frontend opens at: **http://localhost:4200**
 
 ---
 
 ## 🔄 Workflow
 
 ```
-1. Test Master  → Add a pathology test (e.g., Blood Glucose, CBC)
+1. Test Master  → Add a pathology test (e.g., Blood Glucose)
 2. Test Orders  → Create a patient order and select the test
 3. Result Entry → Enter test result for the order
-4. Mark Done    → Mark result as "Completed"
+4. Mark Done    → Click ✔ Complete to mark as Completed
 5. View Report  → See all completed results
 ```
 
@@ -120,16 +128,16 @@ The frontend opens at: **http://localhost:4200**
 - Search tests by name
 
 ### 2. Test Orders (`/orders`)
-- Create patient order with name and phone
+- Create patient order with name and phone number
 - Select from available tests
-- Order number is **auto-generated** (e.g., `PATH-20241127-5432`)
+- Order number is **auto-generated** (e.g., `PATH-20261127-6875`)
 - View today's orders
 
 ### 3. Result Entry (`/results`)
 - Select a patient order from dropdown
 - Enter the test result and technician notes
 - Mark results as **Completed**
-- View all results / view only completed results
+- View all results / only completed results
 
 ---
 
@@ -137,11 +145,10 @@ The frontend opens at: **http://localhost:4200**
 
 | Issue | Fix |
 |-------|-----|
-| `Communications link failure` | Make sure MySQL server is running |
-| `Access denied for user 'root'` | Check password in `application.properties` |
+| `Communications link failure` | Make sure PostgreSQL is running |
+| `Access denied` | Check password in `application.properties` |
 | `ng: command not found` | Run `npm install -g @angular/cli@17` |
-| CORS error in browser | Backend is running and `@CrossOrigin` is set for `localhost:4200` |
-| Port 8080 in use | Change `server.port` in `application.properties` |
+| CORS error | Make sure backend is running on port 8080 |
 
 ---
 
@@ -152,7 +159,7 @@ The frontend opens at: **http://localhost:4200**
 | Language | Java 21 |
 | Framework | Spring Boot 3.2 |
 | ORM | Spring Data JPA / Hibernate |
-| Database | MySQL 8 |
+| Database | PostgreSQL |
 | Frontend | Angular 17 |
-| HTTP | Angular HttpClient |
+| HTTP Client | Angular HttpClient |
 | Styling | Vanilla CSS |
